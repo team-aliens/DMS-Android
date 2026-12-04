@@ -31,6 +31,7 @@ internal class ApplicationViewModel @Inject constructor(
     private val sharedPreferences: SharedPreferences =
         context.getSharedPreferences("application_prefs", Context.MODE_PRIVATE)
     private var remainApplicationTitleVersion = 0
+    private var remainApplicationFetchVersion = 0
 
     init {
         getAllVotes()
@@ -53,11 +54,17 @@ internal class ApplicationViewModel @Inject constructor(
 
     internal fun fetchAppliedRemainsOption() {
         val titleVersion = remainApplicationTitleVersion
+        val fetchVersion = ++remainApplicationFetchVersion
 
         viewModelScope.launch {
             remainsRepository.fetchAppliedRemainsOption()
                 .onSuccess { appliedOption ->
-                    if (titleVersion != remainApplicationTitleVersion) return@onSuccess
+                    if (
+                        titleVersion != remainApplicationTitleVersion ||
+                        fetchVersion != remainApplicationFetchVersion
+                    ) {
+                        return@onSuccess
+                    }
 
                     setState { it.copy(remainApplicationTitle = appliedOption?.title) }
                 }
