@@ -34,7 +34,6 @@ internal class ApplicationViewModel @Inject constructor(
 
     init {
         getAllVotes()
-        fetchAppliedRemainsOption()
         loadAppliedLateStudy()
         fetchMyStudyApplicationStatus()
     }
@@ -52,7 +51,7 @@ internal class ApplicationViewModel @Inject constructor(
         }
     }
 
-    private fun fetchAppliedRemainsOption() {
+    internal fun fetchAppliedRemainsOption() {
         val titleVersion = remainApplicationTitleVersion
 
         viewModelScope.launch {
