@@ -18,7 +18,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.launch
 import team.aliens.dms.android.core.designsystem.DmsTheme
@@ -44,6 +46,10 @@ internal fun Application(
     val viewModel: ApplicationViewModel = hiltViewModel()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val resultStore = LocalResultStore.current
+
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        viewModel.fetchAppliedRemainsOption()
+    }
 
     LaunchedEffect(Unit) {
         snapshotFlow {
